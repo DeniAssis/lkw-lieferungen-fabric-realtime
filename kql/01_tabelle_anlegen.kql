@@ -1,0 +1,25 @@
+// ===========================================================================
+// 01  Tabelle und Mapping für die LKW-Ereignisse
+// Optional: Beim Import über "Get data" kann Fabric die Tabelle auch selbst anlegen.
+// Dieses Skript zeigt das Zielschema und ist nützlich, wenn du die Tabelle von Hand anlegen
+// oder einen Eventstream mit JSON-Mapping verwenden willst.
+// Einzeln ausführen: Befehl markieren und "Run" klicken (Befehle beginnen mit einem Punkt).
+// ===========================================================================
+
+.create table LkwEvents (
+    event_time: datetime,            // Zeitpunkt des Ereignisses (UTC)
+    truck_id: string,                // z. B. LKW-07
+    trip_id: string,                 // eindeutige Fahrt, z. B. LKW-07-0012
+    route: string,                   // R01 ... R12
+    origin: string,                  // Startort
+    destination: string,             // Zielort
+    status: string,                  // Unterwegs, Stau, Pause, Störung, Entladung
+    speed_kmh: real,
+    distance_remaining_km: real,
+    delay_minutes: real,             // positiv = Verspätung, negativ = früher als geplant
+    load_t: real,                    // Ladung in Tonnen
+    planned_duration_min: real       // geplante Fahrtdauer
+)
+
+// Mapping für JSON-Ereignisse aus dem Eventstream (der Text in Hochkommas steht in EINER Zeile)
+.create table LkwEvents ingestion json mapping 'LkwEventsMapping' '[{"column":"event_time","path":"$.event_time","datatype":"datetime"},{"column":"truck_id","path":"$.truck_id","datatype":"string"},{"column":"trip_id","path":"$.trip_id","datatype":"string"},{"column":"route","path":"$.route","datatype":"string"},{"column":"origin","path":"$.origin","datatype":"string"},{"column":"destination","path":"$.destination","datatype":"string"},{"column":"status","path":"$.status","datatype":"string"},{"column":"speed_kmh","path":"$.speed_kmh","datatype":"real"},{"column":"distance_remaining_km","path":"$.distance_remaining_km","datatype":"real"},{"column":"delay_minutes","path":"$.delay_minutes","datatype":"real"},{"column":"load_t","path":"$.load_t","datatype":"real"},{"column":"planned_duration_min","path":"$.planned_duration_min","datatype":"real"}]'

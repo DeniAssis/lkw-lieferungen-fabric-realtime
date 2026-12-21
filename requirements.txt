@@ -1,0 +1,2 @@
+# Nur für den Live-Modus (Senden an einen Eventstream). Der Batch-Modus braucht nichts.
+azure-eventhub>=5.11

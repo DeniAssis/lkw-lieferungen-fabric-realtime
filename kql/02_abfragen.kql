@@ -1,0 +1,106 @@
+// ===========================================================================
+// 02  KQL-Abfragen für die LKW-Übung
+// Jede Abfrage einzeln markieren und mit "Run" ausführen.
+// Abfragen sind durch Leerzeilen getrennt: Der Cursor muss in der Abfrage stehen, die laufen soll.
+// KQL liest sich von oben nach unten: Eine Tabelle wird durch Pipes ( | ) Schritt für Schritt
+// gefiltert, ergänzt und zusammengefasst.
+// ===========================================================================
+
+// --- 1. Erste Sicht auf die Daten -----------------------------------------
+LkwEvents
+| take 10
+
+// --- 2. Wie viele Ereignisse gibt es je Status? -----------------------------
+LkwEvents
+| summarize Anzahl = count() by status
+| order by Anzahl desc
+
+// --- 3. Aktueller Stand je LKW (letztes Ereignis) ---------------------------
+// arg_max liefert die Zeile mit dem größten event_time je LKW.
+LkwEvents
+| summarize arg_max(event_time, *) by truck_id
+| project truck_id, event_time, route, origin, destination, status,
+          speed_kmh, distance_remaining_km, delay_minutes
+| order by delay_minutes desc
+
+// --- 4. Wie viele LKW haben aktuell welchen Status? (Kreisdiagramm) ---------
+LkwEvents
+| summarize arg_max(event_time, *) by truck_id
+| summarize LKW = count() by status
+| render piechart
+
+// --- 5. Pünktlichkeit je Route ----------------------------------------------
+// Eine Fahrt zählt als angekommen, sobald das erste Ereignis "Entladung" auftritt.
+// Verspätet = mehr als 15 Minuten nach Plan.
+let Ankuenfte = LkwEvents
+    | where status == "Entladung"
+    | summarize arg_min(event_time, *) by trip_id;
+Ankuenfte
+| summarize Fahrten = count(),
+            Verspaetet = countif(delay_minutes > 15),
+            Mittel_Verspaetung_min = round(avg(delay_minutes), 1)
+            by route, origin, destination
+| extend Puenktlichkeit_Prozent = round(100.0 * (Fahrten - Verspaetet) / Fahrten, 1)
+| order by Puenktlichkeit_Prozent asc
+
+// --- 6. Kennzahlen gesamt (für Kacheln im Dashboard) -------------------------
+let Ankuenfte = LkwEvents
+    | where status == "Entladung"
+    | summarize arg_min(event_time, *) by trip_id;
+Ankuenfte
+| summarize Fahrten = count(),
+            Puenktlichkeit_Prozent = round(100.0 * countif(delay_minutes <= 15) / count(), 1),
+            Mittel_Verspaetung_min = round(avg(delay_minutes), 1)
+
+// --- 7. Staus nach Tageszeit ------------------------------------------------
+// +1h ergibt grob die Ortszeit (Winterzeit). Du solltest zwei Spitzen am Morgen und am
+// Nachmittag sehen: der Berufsverkehr ist in den Testdaten eingebaut.
+LkwEvents
+| where status == "Stau"
+| extend Stunde = hourofday(event_time + 1h)
+| summarize Staus = count() by Stunde
+| order by Stunde asc
+| render columnchart
+
+// --- 8. Verlauf der mittleren Verspätung ------------------------------------
+LkwEvents
+| where status in ("Unterwegs", "Stau", "Pause", "Störung")
+| summarize Mittel_Verspaetung_min = avg(delay_minutes) by bin(event_time, 1h)
+| render timechart
+
+// --- 9. Störungen je LKW ----------------------------------------------------
+LkwEvents
+| where status == "Störung"
+| summarize Fahrten_mit_Stoerung = dcount(trip_id), Ereignisse = count() by truck_id
+| order by Fahrten_mit_Stoerung desc
+
+// --- 10. Welche Fahrten sind jetzt gerade stark verspätet? -------------------
+LkwEvents
+| summarize arg_max(event_time, *) by truck_id
+| where status != "Entladung" and delay_minutes > 30
+| project truck_id, route, origin, destination, status, delay_minutes
+| order by delay_minutes desc
+
+// --- 11. Frische der Daten (zeigt, ob der Live-Strom ankommt) ----------------
+LkwEvents
+| summarize letztes_Ereignis = max(event_time), Alter_Sekunden = datetime_diff('second', now(), max(event_time))
+
+// --- 12. Optional, fortgeschritten: Auffällige Stunden bei Staus ---------------
+let von = toscalar(LkwEvents | summarize min(event_time));
+let bis = toscalar(LkwEvents | summarize max(event_time));
+LkwEvents
+| where status == "Stau"
+| make-series Staus = count() default = 0 on event_time from von to bis step 1h
+| extend (ad_flag, ad_score, baseline) = series_decompose_anomalies(Staus, 1.5)
+| render anomalychart with (anomalycolumns = ad_flag)
+
+// ===========================================================================
+// Für das Echtzeit-Dashboard: Zeitfilter über die Dashboard-Parameter
+// Im Dashboard legst du einen Parameter "Zeitbereich" an. Er stellt die Variablen _startTime
+// und _endTime bereit. Beispiel für eine Kachel:
+// ===========================================================================
+LkwEvents
+| where event_time between (_startTime .. _endTime)
+| where status == "Stau"
+| summarize Staus = count() by bin(event_time, 1h)
+| render timechart

@@ -1,0 +1,296 @@
+{
+  "$schema": "https://pbiadx.powerbi.com/static/d/schema/93/dashboard.json",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "eTag": "\"00000000000000000000000000000000\"",
+  "title": "rtd_lkw_dashboard",
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "manualUpdates"
+  },
+  "tiles": [
+    {
+      "id": "a40869d0-f55a-4c14-bc78-9e8914269afc",
+      "title": "Staus pro 5 Minuten",
+      "visualType": "timeseries",
+      "pageId": "f408e9fc-892d-4dc5-86a5-c938158febd3",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "59f1f062-45c2-445e-9eb3-0e5aa1bb148f"
+      },
+      "visualOptions": {
+        "timeSeries__timeDataSource": null,
+        "timeSeries__allowPanAndZoom": false,
+        "timeSeries__initialZoom": null,
+        "timeSeries__measuredEntities": [],
+        "timeSeries__measuredData": null,
+        "seriesColors": {}
+      }
+    },
+    {
+      "id": "8522733f-6463-4825-a413-d3e621337a88",
+      "title": "Pünktlichkeit gesamt (%)",
+      "visualType": "kpi",
+      "pageId": "f408e9fc-892d-4dc5-86a5-c938158febd3",
+      "layout": {
+        "x": 9,
+        "y": 0,
+        "width": 4,
+        "height": 4
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "5a9c738f-dffb-4e87-936f-522dcce7d23f"
+      },
+      "visualOptions": {
+        "kpi__valueColumn": null,
+        "kpi__visualType": "gauge",
+        "kpi__minValue": 0,
+        "kpi__maxValue": 100,
+        "kpi__showMinMaxLabels": true,
+        "kpi__conditionalFormattingEnabled": true,
+        "kpi__valueFormat": {
+          "format": "automatic",
+          "maxDecimalPlaces": 2,
+          "showUnitLabel": true,
+          "unit": "%"
+        },
+        "kpi__referenceLines": {
+          "showLabels": false,
+          "lines": []
+        },
+        "kpi__styling": {
+          "arcAngle": 220,
+          "arcThickness": 0.3,
+          "capStyle": "rounded",
+          "gradientFill": false
+        },
+        "kpi__conditionalFormatting": {
+          "showBadges": false,
+          "showZoneMarks": true,
+          "zone1": {
+            "range": [
+              0,
+              33
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "OK"
+            }
+          },
+          "zone2": {
+            "range": [
+              33,
+              67
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Warning"
+            }
+          },
+          "zone3": {
+            "range": [
+              67,
+              100
+            ],
+            "indicator": {
+              "icon": "recommended",
+              "label": "Danger"
+            }
+          }
+        },
+        "kpi__conditionalFormatting_V2": {
+          "showBadges": false,
+          "showZoneMarks": true,
+          "ranges": [
+            {
+              "range": [
+                0,
+                33
+              ],
+              "label": "OK",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                33,
+                67
+              ],
+              "label": "Warning",
+              "labelIcon": "recommended"
+            },
+            {
+              "range": [
+                67,
+                100
+              ],
+              "label": "Danger",
+              "labelIcon": "recommended"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "15bb3ba2-6870-49f6-a367-65bfd14d0336",
+      "title": "LKW nach Status",
+      "visualType": "pie",
+      "pageId": "f408e9fc-892d-4dc5-86a5-c938158febd3",
+      "layout": {
+        "x": 13,
+        "y": 0,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "3696de01-6515-4d1c-ab46-757b819f1f34"
+      },
+      "visualOptions": {
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "labelDisabled": false,
+        "pie__label": [
+          "name",
+          "percentage"
+        ],
+        "tooltipDisabled": false,
+        "pie__tooltip": [
+          "name",
+          "percentage",
+          "value"
+        ],
+        "pie__orderBy": "size",
+        "pie__kind": "pie",
+        "pie__topNSlices": null,
+        "seriesColors": {},
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "a42cd0d7-dbd6-48d6-97a7-9fbca73979e3",
+      "title": "Pünktlichkeit je Route",
+      "visualType": "table",
+      "pageId": "f408e9fc-892d-4dc5-86a5-c938158febd3",
+      "layout": {
+        "x": 0,
+        "y": 7,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "69137687-e0cd-43d0-8fc5-521bcd596ecd"
+      },
+      "visualOptions": {
+        "table__enableRenderLinks": true,
+        "colorRulesDisabled": true,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": [],
+        "table__renderLinks": [],
+        "colorRules": []
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "322445de-4058-4544-821a-237f5cca9a07",
+      "displayName": "_startTime",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "kind": "kusto-trident",
+      "name": "eh_lkw_logistik",
+      "clusterUri": "https://trd-00000000000000000000.z0.kusto.fabric.microsoft.com",
+      "databaseArtifactId": "00000000-0000-0000-0000-000000000000",
+      "database": "00000000-0000-0000-0000-000000000000",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "id": "d179c346-7243-4381-8e07-884063ff6360"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Seite 1",
+      "id": "f408e9fc-892d-4dc5-86a5-c938158febd3"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "d179c346-7243-4381-8e07-884063ff6360"
+      },
+      "text": "LkwEvents\r\n| where event_time between (_startTime .. _endTime)\r\n| where status == \"Stau\"\r\n| summarize Staus = count() by bin(event_time, 5m)",
+      "id": "59f1f062-45c2-445e-9eb3-0e5aa1bb148f",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "d179c346-7243-4381-8e07-884063ff6360"
+      },
+      "text": "let Ankuenfte = LkwEvents\r\n    | where event_time between (_startTime .. _endTime)\r\n    | where status == \"Entladung\"\r\n    | summarize arg_min(event_time, *) by trip_id;\r\nAnkuenfte\r\n| summarize Puenktlichkeit_Prozent = round(100.0 * countif(delay_minutes <= 15) / count(), 1)",
+      "id": "5a9c738f-dffb-4e87-936f-522dcce7d23f",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "d179c346-7243-4381-8e07-884063ff6360"
+      },
+      "text": "LkwEvents\r\n| where event_time between (_startTime .. _endTime)\r\n| summarize arg_max(event_time, *) by truck_id\r\n| summarize LKW = count() by status",
+      "id": "3696de01-6515-4d1c-ab46-757b819f1f34",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "d179c346-7243-4381-8e07-884063ff6360"
+      },
+      "text": "let Ankuenfte = LkwEvents\r\n    | where event_time between (_startTime .. _endTime)\r\n    | where status == \"Entladung\"\r\n    | summarize arg_min(event_time, *) by trip_id;\r\nAnkuenfte\r\n| summarize Fahrten = count(),\r\n            Verspaetet = countif(delay_minutes > 15),\r\n            Mittel_Verspaetung_min = round(avg(delay_minutes), 1)\r\n            by route, origin, destination\r\n| extend Puenktlichkeit_Prozent = round(100.0 * (Fahrten - Verspaetet) / Fahrten, 1)\r\n| order by Puenktlichkeit_Prozent asc",
+      "id": "69137687-e0cd-43d0-8fc5-521bcd596ecd",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    }
+  ],
+  "embeddedApps": []
+}
