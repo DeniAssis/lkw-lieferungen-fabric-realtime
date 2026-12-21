@@ -20,9 +20,16 @@ andere Bereiche übertragen, zum Beispiel auf Maschinenzustände in einer Produk
 ## Architektur
 
 ```
-Python-Simulator ──▶ Eventstream (Custom endpoint) ──▶ Eventhouse / KQL-Datenbank ──▶ Echtzeit-Dashboard
- (Teil B, live)                                          ▲
-CSV-Datei ───────────────── Get data (Teil A) ───────────┘
+Python-Simulator (Teil B, live)
+        │
+        ▼
+Eventstream (Custom endpoint)
+        │
+        ▼
+Eventhouse / KQL-Datenbank ──▶ Echtzeit-Dashboard
+        ▲
+        │
+CSV-Datei (Teil A, Get data)
 ```
 
 Im echten Betrieb würden Telematikgeräte in den Fahrzeugen (über eine Plattform wie IoT Hub, Event
@@ -87,26 +94,41 @@ Teil B zeigt Live-Daten aus dem Simulator.
 
 ### Teil A: Daten laden und abfragen
 
-| | |
-|---|---|
-| ![Eventhouse](docs/img/01-eventhouse.png) | ![Tabellenvorschau](docs/img/02-tabellenvorschau.png) |
-| 01: Eventhouse mit KQL-Datenbank | 02: Tabellenvorschau mit Spalten |
-| ![Anzahl nach CSV-Import](docs/img/02a-anzahl-csv.png) | ![Aktueller Stand je LKW](docs/img/03-aktueller-stand-lkw.png) |
-| 02a: 16.533 Ereignisse nach dem CSV-Import | 03: Aktueller Stand je LKW (`arg_max`) |
-| ![Anzahl je Status](docs/img/03a-anzahl-je-status.png) | ![Staus pro Stunde](docs/img/04-staus-pro-stunde.png) |
-| 03a: Ereignisse je Status | 04: Staus pro Stunde |
+![Eventhouse](docs/img/01-eventhouse.png)
+
+*01: Eventhouse mit KQL-Datenbank*
+
+![Tabellenvorschau](docs/img/02-tabellenvorschau.png)
+
+*02: Tabelle `LkwEvents` mit Spalten und Beispielzeilen*
+
+![Anzahl nach CSV-Import](docs/img/02a-anzahl-csv.png)
+
+*02a: 16.533 Ereignisse nach dem CSV-Import*
+
+![Aktueller Stand je LKW](docs/img/03-aktueller-stand-lkw.png)
+
+*03: Aktueller Stand je LKW (`arg_max`)*
+
+![Anzahl je Status](docs/img/03a-anzahl-je-status.png)
+
+*03a: Ereignisse je Status*
+
+![Staus pro Stunde](docs/img/04-staus-pro-stunde.png)
+
+*04: Staus pro Stunde*
 
 ![Pünktlichkeit je Route](docs/img/05-puenktlichkeit-je-route.png)
 
 *05: Pünktlichkeit je Route (`arg_min` je Fahrt, `countif`)*
 
-![Kachel bearbeiten](docs/img/07-kachel-bearbeiten.png)
-
-*07: Eine Dashboard-Kachel im Bearbeitungsmodus*
-
 ![Dashboard Teil A](docs/img/06-dashboard-teil-a.png)
 
 *06: Echtzeit-Dashboard mit CSV-Daten (Teil A)*
+
+![Kachel bearbeiten](docs/img/07-kachel-bearbeiten.png)
+
+*07: Eine Dashboard-Kachel im Bearbeitungsmodus*
 
 ### Teil B: Live-Daten über den Eventstream
 
@@ -114,10 +136,13 @@ Teil B zeigt Live-Daten aus dem Simulator.
 
 *09: Eventstream im Live-Betrieb: Custom endpoint → Stream → Eventhouse*
 
-| | |
-|---|---|
-| ![Ereignisse 1](docs/img/09a-live-count.png) | ![Ereignisse 2](docs/img/09b-live-count-spaeter.png) |
-| 09a: `count` nach einigen Minuten (2.878) | 09b: eine Minute später (3.553), der Strom wächst |
+![Ereignisanzahl 1](docs/img/09a-live-count.png)
+
+*09a: `count` nach einigen Minuten (2.878)*
+
+![Ereignisanzahl 2](docs/img/09b-live-count-spaeter.png)
+
+*09b: eine Minute später (3.553), der Strom wächst*
 
 ![Dashboard live](docs/img/10a-dashboard-live.png)
 
