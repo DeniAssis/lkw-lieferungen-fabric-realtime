@@ -1,0 +1,16 @@
+# Daten werden mit dem Skript neu erzeugt
+data/*.csv
+data/*.jsonl
+
+# Zugangsdaten niemals einchecken
+.env
+*.env
+*connection*string*
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# macOS
+.DS_Store
