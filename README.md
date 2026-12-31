@@ -1,4 +1,4 @@
-# LKW-Lieferungen live überwachen: Übung mit Microsoft Fabric Real-Time Intelligence
+# LKW-Lieferungen live überwachen: Praxis mit Microsoft Fabric Real-Time Intelligence
 
 End-to-End Real-Time Streaming Pipeline mit Microsoft Fabric: Verspätungen und Zustände einer LKW-Flotte werden als Ereignisstrom erzeugt, in
 Fabric (Eventhouse, KQL) abgefragt und in einem Echtzeit-Dashboard dargestellt.
